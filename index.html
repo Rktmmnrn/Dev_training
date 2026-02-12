@@ -1,41 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Exercices</title>
-</head>
-<body>
-    <main>
-        <h1>equation du second dégrer</h1>
-        <div class="main_degree">
-		  <form action="">
-			<p>On a une equation de la forme Ax² + Bx + C = 0,<br>Entré les coefficients A, B et C :</p>
-			<div style="display: flex; flex-direction: column;">
-			  <div style="margin: 10px 0px;">
-				<label for="A">A :</label>
-				<input type="text" name="A" id="A">
-				<label for="B">B :</label>
-				<input type="text" name="B" id="B">
-				<label for="C">C :</label>
-				<input type="text" name="C" id="C">
-				<input type="button" value="Résoudre" id="goal" class="button"
-				  style="width: 2cm; border-radius: 5px;"> <!--Boutton resolution-->
-			  </div>
-			  <p><span class="x1"></span><span class="x2"></span><span class="x3"></span></p> <!-- Les autres solutions -->
-			  <input type="reset" class="button" style="background-color: black; color: white; width: 2cm">
-			</div>
-		  </form>
 
-		  <div style="border: 2px solid white; width: 95%; height: 50%; padding: 10px 5px; display: flex; flex-direction: column; text-align: center; justify-content: center;">
-			<!-- Paragraphe pour les autres cas -->
-			<p class="deb" style="margin: 5px 0px;"></p>
-			<p class="un" style="margin: 5px 0px;"></p>
-			<p class="deux" style="margin: 5px 0px;"></p>
-		  </div>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="style.css">
+	<title>Exercices</title>
+</head>
+
+<body>
+	<main>
+		<h1>equation du second dégrer</h1>
+		<div class="main_degree">
+			<form action="">
+				<p>On a une equation de la forme Ax² + Bx + C = 0,<br>Entré les coefficients A, B et C :</p>
+				<div class="main_degree_enter">
+					<div>
+						<label for="A">A :</label>
+						<input type="text" name="A" id="A">
+						<label for="B">B :</label>
+						<input type="text" name="B" id="B">
+						<label for="C">C :</label>
+						<input type="text" name="C" id="C">
+						<input type="button" value=">" id="goal" class="button"> <!-- Resolution's button -->
+					</div>
+
+					<p>
+						<span class="x1"></span>
+						<span class="x2"></span>
+						<span class="x3"></span>
+					</p>
+
+					<!-- Others solutions -->
+					<input type="reset" class="button">
+				</div>
+			</form>
+
+			<div class="main_degree_case">
+				<!-- Another case -->
+				<p class="one"></p>
+				<p class="tw"></p>
+				<p class="three"></p>
+				<button class="button" id="verif">Vérifier ?</button>
+				<p>
+					<span class="verif"></span>
+				</p>
+			</div>
 		</div>
-    </main>
-    <script src="script.js"></script>
+	</main>
+	<script src="script.js"></script>
 </body>
+
 </html>

@@ -1,84 +1,124 @@
-document.getElementById('A').addEventListener('input', () => {
-      document.querySelector('.x1').textContent = `${document.getElementById('A').value}x² +`;
-    });
-    document.getElementById('B').addEventListener('input', () => {
-      document.querySelector('.x2').textContent = ` ${document.getElementById('B').value}x +`;
-    });
-    document.getElementById('C').addEventListener('input', () => {
-      document.querySelector('.x3').textContent = ` ${document.getElementById('C').value} = 0`;
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById('A').addEventListener('input', () => {
+    document.querySelector('.x1').textContent = `${document.getElementById('A').value}x² +`;
+  });
+  document.getElementById('B').addEventListener('input', () => {
+    document.querySelector('.x2').textContent = `${document.getElementById('B').value}x +`;
+  });
+  document.getElementById('C').addEventListener('input', () => {
+    document.querySelector('.x3').textContent = `${document.getElementById('C').value} = 0`;
+  });
 
-    document.getElementById('goal').addEventListener('click', function (e) {
-      e.preventDefault();
-      
+  document.getElementById('goal').addEventListener('click', function (e) {
+    e.preventDefault();
+    const one = document.querySelector('.one');
+    const tw = document.querySelector('.tw');
+    const three = document.querySelector('.three');
+    const vrf = document.querySelector('.verif');
+    const veriff = document.getElementById('verif');
 
-      // prise des valeurs dans A,B et C
-      const valA = parseInt(document.getElementById('A').value);
-      const valB = parseInt(document.getElementById('B').value);
-      const valC = parseInt(document.getElementById('C').value);
+    // value for A,B,C
+    const valA = parseInt(document.getElementById('A').value);
+    const valB = parseInt(document.getElementById('B').value);
+    const valC = parseInt(document.getElementById('C').value);
 
-      //Fonction pour calculer le discriminant
-      function calculDelta(delta) {
-        delta = valB * valB - 4 * valA * valC;
-        return delta;
-      }
+    // function for discriminant
+    function calculDelta() {
+      const delta = valB * valB - 4 * valA * valC;
+      return delta;
+    }
 
-      // Fonction pour calculer les solutions
-      function solution(a,b) {
-        var delt;
-        var D = calculDelta(delt); // Prise du fonction 'calculDelta'
+    function sol1(a, b) {
+      const racdelt = Math.sqrt(calculDelta());
+      const s1 = (-b - racdelt) / (2 * a);
+      return s1;
+    }
+    function sol2(a, b) {
+      const racdelt = Math.sqrt(calculDelta());
+      const s2 = (-b + racdelt) / (2 * a);
+      return s2;
+    }
 
-        // Condition pour les valeurs de delta
-        if (D>0) {
-          const racdelt = Math.sqrt(D);
-          const x1 = (-b-racdelt) / 2*a;
-          const x2 = (-b+racdelt) / 2*a;
-          console.log(racdelt);
-          document.querySelector('.deb').innerHTML = `Il existe une racine double dont :`;
-          document.querySelector('.un').style.backgroundColor = 'yellow';
-          document.querySelector('.un').innerHTML = `x' = ${x1}`;
-          document.querySelector('.deux').style.backgroundColor = 'yellow';
-          document.querySelector('.deux').innerHTML = `x" = ${x2}`;
-        } else if (D===0) {
-          const x = -b / 2*a;
-          console.log('delta egale à 0');
-          document.querySelector('.deb').innerHTML = `Racine double dont :`;
-          document.querySelector('.un').style.backgroundColor = 'yellow';
-          document.querySelector('.un').innerHTML = `x' = x" = ${x}`;
-          document.querySelector('.deux').innerHTML = ``;
-        } else if (D<0){
-          console.log('delta negatif');
-          console.warn('Solution complexe');
-          document.querySelector('.deb').style.backgroundColor = 'red';
-          document.querySelector('.deb').style.color = 'white';
-          document.querySelector('.deb').innerHTML = `Solution complexe (Non réel)`;
-          document.querySelector('.un').innerHTML = ``;
-          document.querySelector('.deux').innerHTML = ``;
-        } else {
-          alert('Y a RIEN');
-          return;
-        }
-        console.log(calculDelta(delt)); //Affichage delta dans le console
-      }
-
-      // Affichage
-      if (valA === 0 && valB === 0) {
-        console.error('henteo soa');
-        alert('Y a pas d\'équation à résoudre');
-        document.querySelector('.deb').innerHTML = `AUCUNE VARIABLE(S)`;
-        document.querySelector('.un').innerHTML = ``;
-        document.querySelector('.deux').innerHTML = ``;
-        // return;
-      } else if (valA === 0) {
-        console.log('Equation du 1er degré');
-        const xx = valC / valB;
-        document.querySelector('.deb').innerHTML = `Equation facile`;
-        document.querySelector('.un').innerHTML = `x' = ${xx}`;
-        document.querySelector('.deux').innerHTML = ``;
-        // return;
+    // display the solution(s)
+    function printSolution(a, b) {
+      const x1 = sol1(a, b);
+      const x2 = sol2(a, b);
+      if (x1 == x2) {
+        tw.innerHTML = `x' = x" = ${x1}`;
+        three.innerHTML = ``;
       } else {
-        solution(valA,valB); // Appel du fonction 'solution'
+        tw.innerHTML = `x' = ${x1}`;
+        three.innerHTML = `x" = ${x2}`;
       }
+    }
 
-      // window.open("circuit-elec.html","","menubar=no,fullscreen=yes"); // Ouverture d'une autre fenêtre
+    // verification
+    function verif(a,b,c) {
+      const v1 = sol1(a, b);
+      const v2 = sol2(a, b);
+      if (v1 == v2) {
+        const resV1 = a * (v1*v1) + b * v1 + c;
+        if (resV1 == 0) {
+          vrf.innerHTML = `Correct`;
+        } else alert('Solution incorrect...');
+      } else {
+        const resV1 = a * (v1*v1) + b * v1 + c;
+        const resV2 = a * (v2*v2) + b * v2 + c;
+        if ((resV1 && resV2) == 0) {
+          vrf.innerHTML = `Correct`;
+        } else alert('Solution incorrect...');
+      }
+    }
+
+    // function for solution
+    function searchSolution(a, b) {
+      const D = calculDelta();
+
+      // conditions for delta's value
+      if (D > 0) {
+        one.innerHTML = `Il existe une racine double :`;
+        tw.style.backgroundColor = 'yellow';
+        three.style.backgroundColor = 'yellow';
+        printSolution(valA, valB);
+      } else if (D === 0) {
+        one.innerHTML = `Racine double :`;
+        tw.style.backgroundColor = 'yellow';
+        printSolution(valA, valB);
+      } else if (D < 0) {
+        console.log('delta negatif');
+        console.warn('Solution complexe');
+        one.style.backgroundColor = 'red';
+        one.style.color = 'white';
+        one.innerHTML = `Solution complexe "comming soon..."`;
+        tw.innerHTML = ``;
+        three.innerHTML = ``;
+      } else {
+        alert('Y a RIEN');
+        return;
+      }
+      console.log("the delta's value :", calculDelta()); // print delta on the console
+    }
+
+    // display
+    if (valA === 0 && valB === 0) {
+      console.error('regarde bien');
+      alert('Y a pas d\'équation à résoudre');
+      one.innerHTML = `AUCUNE VARIABLE(S)`;
+      tw.innerHTML = ``;
+      three.innerHTML = ``;
+    } else if (valA === 0) {
+      const xx = -valC / valB;
+      one.innerHTML = `Equation du 1er dégrée`;
+      tw.innerHTML = `x' = ${xx}`;
+      three.innerHTML = ``;
+    } else {
+      searchSolution(valA, valB); // calling  the fonction "solution"
+    }
+
+    veriff.addEventListener('click', () => {
+      verif(valA, valB, valC);
     })
+
+    // window.open("circuit-elec.html","","menubar=no,fullscreen=yes"); // open new window
+  })
+})
